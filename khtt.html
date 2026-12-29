@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bảng Đối chiếu kế hoạch thực tập</title>
+  <title>Đối chiếu kế hoạch thực tập</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter (tự động fallback font hệ thống mượt mà khi ngoại tuyến) -->
@@ -2578,18 +2578,10 @@
 
       let note = '';
       if (manualOverride !== null) {
-        note = manualOverride ? 'Ghi đè thủ công: Đúng' : 'Ghi đè thủ công: Sai';
+        note = manualOverride ? 'Ghi đè thủ công: Đã thực hiện' : 'Ghi đè thủ công: Chưa thực hiện';
         if (matchedLabels.length > 0) note += ` • Khớp ${matchedLabels.join(', ')}`;
       } else if (lines.length === 0) {
-        note = 'Chưa nhập yêu cầu';
-      } else if (mode === 'all') {
-        if (autoPassed) {
-          note = `Khớp đủ ${lines.length}/${lines.length} ý (${matchedLabels.join(', ')})`;
-        } else if (matchedReqIndicesGlobal.size > 0) {
-          note = `Mới khớp ${matchedReqIndicesGlobal.size}/${lines.length} ý`;
-        } else {
-          note = 'Chưa khớp';
-        }
+        note = 'Chưa có yêu cầu';
       } else {
         note = matchedLabels.length > 0 ? `Khớp ${matchedLabels.join(', ')}` : 'Chưa khớp';
       }
@@ -2986,7 +2978,7 @@
         <tr>
           <th class="px-2.5 py-2.5 w-12 text-center border-b border-r border-slate-200 text-xs font-bold uppercase tracking-wide sticky left-0 z-20 bg-slate-50 sticky-col-shadow">STT</th>
           ${secHeadersHtml}
-          <th class="px-3 py-2.5 w-48 text-center border-b border-r border-slate-200 text-xs font-bold uppercase tracking-wide bg-slate-50">Kết quả</th>
+          <th class="px-3 py-2.5 min-w-[168px] w-48 text-center border-b border-r border-slate-200 text-xs font-bold uppercase tracking-wide bg-slate-50">Kết quả</th>
           <th class="px-3 py-2.5 w-36 text-center border-b border-r border-slate-200 text-xs font-bold uppercase tracking-wide bg-slate-50">Ngày nhập</th>
           <th class="px-2.5 py-2.5 w-28 min-w-[108px] text-center border-b border-l border-slate-200 text-xs font-bold uppercase tracking-wide sticky right-0 z-20 bg-slate-50 sticky-col-right-shadow">Thao tác</th>
         </tr>
@@ -3182,13 +3174,13 @@
                   data-role="status-btn"
                   data-action="toggle-status"
                   data-row-id="${rowIdEsc}"
-                  title="Bấm để chuyển đổi Đúng / Sai thủ công"
+                  title="Bấm để chuyển đổi Đã thực hiện / Chưa thực hiện thủ công"
                   class="w-full px-3 py-1.5 rounded-xl text-xs font-extrabold border shadow-sm transition cursor-pointer whitespace-nowrap ${
                     status.isPassed
                       ? 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white border-emerald-700'
                       : 'bg-rose-600 hover:bg-rose-700 text-white border-rose-700'
                   }"
-                >${status.isPassed ? '✓ Đúng' : '✗ Sai'}</button>
+                >${status.isPassed ? '✓ Đã thực hiện' : '✗ Chưa thực hiện'}</button>
                 <div data-role="match-note" class="text-[11px] leading-snug text-center ${noteColorClass}">${escapeHtml(status.note)}</div>
                 <div data-role="override-wrap" class="${item.manualOverride === null ? 'hidden' : ''} mt-0.5">
                   <button
@@ -3292,7 +3284,7 @@
 
       const statusBtn = tr.querySelector('[data-role="status-btn"]');
       if (statusBtn) {
-        statusBtn.textContent = status.isPassed ? '✓ Đúng' : '✗ Sai';
+        statusBtn.textContent = status.isPassed ? '✓ Đã thực hiện' : '✗ Chưa thực hiện';
         statusBtn.className = 'w-full px-3 py-1.5 rounded-xl text-xs font-extrabold border shadow-sm transition cursor-pointer whitespace-nowrap ' + (
           status.isPassed
             ? 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white border-emerald-700'
@@ -3925,7 +3917,7 @@
       updateRowInPlace(item.id);
       renderStats();
       if (statusFilter !== 'all') renderTableBody();
-      saveLocalState(`Chuyển thủ công thành ${item.manualOverride ? 'Đúng' : 'Sai'}`);
+      saveLocalState(`Chuyển thủ công thành ${item.manualOverride ? 'Đã thực hiện' : 'Chưa thực hiện'}`);
     }
 
     function resetRowAutoStatus(rowId) {
